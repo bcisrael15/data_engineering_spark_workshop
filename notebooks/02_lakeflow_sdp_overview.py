@@ -1,0 +1,214 @@
+# Databricks notebook source
+# MAGIC %md
+# MAGIC # 02 · Lakeflow SDP Overview
+# MAGIC ### From imperative PySpark to *declarative* pipelines
+# MAGIC
+# MAGIC In Notebook 1 you wrote **imperative** PySpark: *you* decided the order, managed
+# MAGIC intermediate DataFrames, and would have to manage writes, checkpoints, retries,
+# MAGIC and incremental logic yourself.
+# MAGIC
+# MAGIC **Lakeflow SDP** (Spark Declarative Pipelines — the evolution of *Delta Live
+# MAGIC Tables*; the Python API still imports as `dlt`) flips this: you **declare the
+# MAGIC tables you want and how they relate**, and the pipeline engine handles:
+# MAGIC
+# MAGIC * dependency resolution & execution order (it builds the DAG),
+# MAGIC * incremental processing + checkpoints for streaming sources,
+# MAGIC * data-quality **expectations**,
+# MAGIC * retries, and a live lineage/monitoring UI.
+# MAGIC
+# MAGIC > This notebook is a **guided tour**. The pipeline itself lives in
+# MAGIC > `src/pipelines/finance_utilization/{01_bronze,02_silver,03_gold}.py`.
+
+# COMMAND ----------
+# MAGIC %md
+# MAGIC ## 1 · Imperative vs. declarative — the same utilization table
+# MAGIC
+# MAGIC **Imperative (Notebook 1):**
+# MAGIC ```python
+# MAGIC df = spark.read.csv(...)          # you read
+# MAGIC agg = df.groupBy(...).agg(...)    # you transform
+# MAGIC agg.write.saveAsTable(...)        # you manage the write + refresh + schedule
+# MAGIC ```
+# MAGIC
+# MAGIC **Declarative (SDP):**
+# MAGIC ```python
+# MAGIC @dlt.table(name="gold_weekly_utilization")
+# MAGIC def gold_weekly_utilization():
+# MAGIC     entries = dlt.read("silver_time_entries")   # reference other tables by name
+# MAGIC     consultants = dlt.read("silver_consultants")
+# MAGIC     return entries.groupBy(...).join(...)        # just return the DataFrame
+# MAGIC ```
+# MAGIC The function **returns** the DataFrame that defines the table. SDP figures out
+# MAGIC that `gold_weekly_utilization` depends on `silver_*`, and runs them in order.
+
+# COMMAND ----------
+# MAGIC %md
+# MAGIC ## 2 · The medallion architecture in this pipeline
+# MAGIC
+# MAGIC | Layer | Tables | Kind | Why |
+# MAGIC |---|---|---|---|
+# MAGIC | **Bronze** | `bronze_time_entries` | **Streaming table** (Auto Loader) | Append-only feed of weekly files |
+# MAGIC | **Bronze** | `bronze_consultants/clients/projects/opportunities` | **Materialized view** | Small, slowly-changing dims |
+# MAGIC | **Silver** | `silver_time_entries` | **Streaming table** | Cleaned + quality-checked, keeps incremental semantics |
+# MAGIC | **Silver** | `silver_consultants/projects/opportunities` | **Materialized view** | Typed & enriched dims |
+# MAGIC | **Gold** | `gold_weekly_utilization`, `gold_project_financials`, `gold_practice_demand_vs_capacity` | **Materialized view** | Business metrics, recomputed from silver |
+
+# COMMAND ----------
+# MAGIC %md
+# MAGIC ## 3 · Batch vs. Streaming — the key distinction
+# MAGIC
+# MAGIC **Streaming table** (`spark.readStream` / `dlt.read_stream`)
+# MAGIC * For **append-only / continuously arriving** data (our weekly timesheet files).
+# MAGIC * Processes **only new data** each run — reads each input file **once**, tracked
+# MAGIC   by a checkpoint SDP manages for you.
+# MAGIC * Backed by **Auto Loader** here: drop a new `time_entries_*.csv` in the Volume
+# MAGIC   and the next run ingests just that file.
+# MAGIC
+# MAGIC **Materialized view** (`spark.read` / `dlt.read`)
+# MAGIC * For data that can be **fully recomputed** from its sources (our dims + gold
+# MAGIC   aggregates).
+# MAGIC * Always reflects the **current** state of inputs; SDP recomputes efficiently.
+# MAGIC
+# MAGIC 👉 Rule of thumb: **ingest = streaming** (cheap, incremental), **aggregate/serve
+# MAGIC = materialized view** (always-correct, recomputed). You can mix both freely, as
+# MAGIC this pipeline does.
+
+# COMMAND ----------
+# MAGIC %md
+# MAGIC ## 4 · Data quality with expectations
+# MAGIC From `02_silver.py`:
+# MAGIC ```python
+# MAGIC @dlt.expect_or_drop("valid_hours", "hours > 0 AND hours <= 40")   # drop bad rows
+# MAGIC @dlt.expect("billable_has_project", "charge_code != 'BILLABLE' OR project_id IS NOT NULL")  # warn only
+# MAGIC ```
+# MAGIC * `expect` → record the violation rate (visible in the pipeline UI), keep the row.
+# MAGIC * `expect_or_drop` → drop violating rows (quarantine bad data out of silver).
+# MAGIC * `expect_or_fail` → stop the pipeline (use for non-negotiable invariants).
+# MAGIC
+# MAGIC This is data-contract enforcement **as code**, tracked run-over-run.
+
+# COMMAND ----------
+# MAGIC %md
+# MAGIC ## 5 · Run it, then explore the results
+# MAGIC Start the **ConsultCo Finance Utilization** pipeline (Workflows ▸ Delta Live
+# MAGIC Tables / Pipelines, or `databricks bundle run`). Once it's populated the tables,
+# MAGIC the queries below work. Set the widgets to match your deploy.
+
+# COMMAND ----------
+dbutils.widgets.text("catalog", "main")
+dbutils.widgets.text("schema", "spark_workshop")
+spark.sql(f"USE `{dbutils.widgets.get('catalog')}`.`{dbutils.widgets.get('schema')}`")
+
+# COMMAND ----------
+# MAGIC %md ### Utilization by practice (from `gold_weekly_utilization`)
+
+# COMMAND ----------
+# MAGIC %sql
+# MAGIC SELECT practice,
+# MAGIC        round(avg(utilization_pct), 1) AS avg_utilization_pct,
+# MAGIC        round(avg(target_utilization_pct), 1) AS avg_target_pct
+# MAGIC FROM gold_weekly_utilization
+# MAGIC GROUP BY practice
+# MAGIC ORDER BY avg_utilization_pct DESC;
+
+# COMMAND ----------
+# MAGIC %md ### Project margins (from `gold_project_financials`)
+
+# COMMAND ----------
+# MAGIC %sql
+# MAGIC SELECT project_name, client_name, revenue_usd, cost_usd, margin_usd, margin_pct,
+# MAGIC        budget_hours_burn_pct
+# MAGIC FROM gold_project_financials
+# MAGIC WHERE status = 'Active'
+# MAGIC ORDER BY margin_pct ASC          -- surface the thin-margin engagements first
+# MAGIC LIMIT 15;
+
+# COMMAND ----------
+# MAGIC %md ### Demand vs. capacity for labor planning (from `gold_practice_demand_vs_capacity`)
+
+# COMMAND ----------
+# MAGIC %sql
+# MAGIC SELECT practice, headcount, weekly_billable_capacity_hours,
+# MAGIC        open_opportunities, weighted_demand_hours, demand_vs_capacity_ratio
+# MAGIC FROM gold_practice_demand_vs_capacity
+# MAGIC ORDER BY demand_vs_capacity_ratio DESC;      -- highest = most under-capacity
+
+# COMMAND ----------
+# MAGIC %md
+# MAGIC ## 6 · Live demo: incremental ingestion + expectations firing
+# MAGIC Because `bronze_time_entries` uses Auto Loader, you can show streaming ingest
+# MAGIC live *without* reprocessing everything:
+# MAGIC 1. Land **one** new file into the Volume — e.g. the intentionally-bad
+# MAGIC    `time_entries_2025-07-07_dirty.csv` (17 rows crafted to violate the silver
+# MAGIC    expectations). From a terminal:
+# MAGIC    ```bash
+# MAGIC    databricks fs cp data/landing/time_entries/time_entries_2025-07-07_dirty.csv \
+# MAGIC      dbfs:/Volumes/<catalog>/<schema>/landing/time_entries/ -p <profile>
+# MAGIC    ```
+# MAGIC 2. Re-run the pipeline — only the **new file** is ingested.
+# MAGIC 3. Open the pipeline's **Data Quality** tab: `valid_hours`, `has_consultant`,
+# MAGIC    and `valid_week` now show **dropped** rows, and `billable_has_project` shows
+# MAGIC    **warnings** (kept). This is the "aha" — quality rules enforced every run.
+# MAGIC
+# MAGIC The queries below let you *see* the effect without the UI.
+
+# COMMAND ----------
+# MAGIC %md ### Weeks ingested (ticks up as new files land)
+# MAGIC %sql
+# MAGIC SELECT count(DISTINCT week_start_date) AS weeks_ingested,
+# MAGIC        min(week_start_date) AS first_week,
+# MAGIC        max(week_start_date) AS latest_week
+# MAGIC FROM bronze_time_entries;
+
+# COMMAND ----------
+# MAGIC %md ### The drops: bronze has the bad rows, silver quarantined them
+# MAGIC For the dirty week, bronze keeps all 17 raw rows; silver keeps only the 8 that
+# MAGIC passed the `expect_or_drop` rules.
+
+# COMMAND ----------
+# MAGIC %sql
+# MAGIC SELECT 'bronze' AS layer, count(*) AS rows_for_dirty_week
+# MAGIC FROM bronze_time_entries WHERE week_start_date = DATE'2025-07-07'
+# MAGIC UNION ALL
+# MAGIC SELECT 'silver', count(*)
+# MAGIC FROM silver_time_entries WHERE week_start_date = DATE'2025-07-07';
+
+# COMMAND ----------
+# MAGIC %md ### Expectation metrics straight from the pipeline event log
+# MAGIC SDP records every expectation's pass/fail counts. `event_log()` is a
+# MAGIC table-valued function over a pipeline's event log — it just needs the pipeline
+# MAGIC id. The cell below finds it **by name** (via the SDK that ships in the runtime,
+# MAGIC so it works offline), then runs the query — no id to paste.
+
+# COMMAND ----------
+from databricks.sdk import WorkspaceClient
+
+# Match the pipeline by name (dev deploys prefix it, e.g. "[dev user] ...").
+PIPELINE_NAME_SUFFIX = "ConsultCo Finance Utilization"
+w = WorkspaceClient()
+matches = [p for p in w.pipelines.list_pipelines() if p.name and p.name.endswith(PIPELINE_NAME_SUFFIX)]
+assert matches, f"No pipeline whose name ends with '{PIPELINE_NAME_SUFFIX}' was found."
+pipeline_id = matches[0].pipeline_id
+print(f"Using pipeline: {matches[0].name}  ({pipeline_id})")
+
+expectations = spark.sql(f"""
+    SELECT
+      timestamp,
+      expectation.name           AS expectation,
+      expectation.dataset        AS dataset,
+      expectation.passed_records,
+      expectation.failed_records
+    FROM (
+      SELECT timestamp,
+             explode(from_json(
+               details:flow_progress:data_quality:expectations,
+               'array<struct<name:string,dataset:string,passed_records:long,failed_records:long>>'
+             )) AS expectation
+      FROM event_log('{pipeline_id}')
+      WHERE event_type = 'flow_progress'
+        AND details:flow_progress:data_quality:expectations IS NOT NULL
+    )
+    WHERE expectation.failed_records > 0
+    ORDER BY timestamp DESC
+""")
+display(expectations)

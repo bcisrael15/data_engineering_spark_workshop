@@ -1,0 +1,42 @@
+# -----------------------------------------------------------------------------
+# The Lakeflow SDP pipeline. The bundle wires the three source files together and
+# publishes tables into ${var.catalog}.${var.schema}.
+# -----------------------------------------------------------------------------
+resources:
+  pipelines:
+    finance_utilization:
+      name: "[${bundle.target}] ConsultCo Finance Utilization"
+
+      # Unity Catalog publishing target.
+      catalog: ${var.catalog}
+      schema: ${var.schema}
+      # NOTE: on older runtimes the schema key is `target:` instead of `schema:`.
+      # If deploy rejects `schema`, rename it to `target`.
+
+      # Serverless is the simplest option. If serverless pipelines are NOT enabled
+      # in your workspace, delete `serverless: true` and add a `clusters:`
+      # block with a region-appropriate node_type_id (see README troubleshooting).
+      serverless: true
+      photon: true
+      channel: CURRENT
+      development: true
+
+      # Config values read by the pipeline code via spark.conf.get(...).
+      configuration:
+        workshop.landing_root: /Volumes/${var.catalog}/${var.schema}/landing
+
+      # The three medallion layers. Order does not matter — SDP resolves the DAG.
+      libraries:
+        - notebook:
+            path: ../src/pipelines/finance_utilization/01_bronze.py
+        - notebook:
+            path: ../src/pipelines/finance_utilization/02_silver.py
+        - notebook:
+            path: ../src/pipelines/finance_utilization/03_gold.py
+
+      notifications:
+        - email_recipients:
+            - ${var.notifications_email}
+          alerts:
+            - on-update-failure
+            - on-flow-failure

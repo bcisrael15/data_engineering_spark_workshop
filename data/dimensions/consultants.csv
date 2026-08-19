@@ -1,0 +1,141 @@
+consultant_id,full_name,email,level,practice,region,home_office,hire_date,weekly_capacity_hours,cost_rate_usd_hr,bill_rate_usd_hr,target_utilization_pct,employment_status
+C0001,Allison Hill,allison.hill@consultco.com,Manager,Cybersecurity,Midwest,Lake Joyside,2017-03-19,40,126.89,335.26,72.0,Active
+C0002,Javier Johnson,javier.johnson@consultco.com,Analyst,Cloud Engineering,Federal,New Jamesside,2017-03-02,40,57.3,183.01,78.0,Active
+C0003,Jerry Ramirez,jerry.ramirez@consultco.com,Analyst,Finance Transformation,Midwest,Lake Roberto,2023-08-15,40,53.86,186.95,78.0,Active
+C0004,Daniel Gallagher,daniel.gallagher@consultco.com,Manager,Cloud Engineering,Federal,Davisstad,2016-01-06,40,118.91,310.82,72.0,Active
+C0005,Renee Blair,renee.blair@consultco.com,Senior Consultant,Finance Transformation,Northeast,Millerport,2020-04-26,40,99.98,270.58,80.0,Active
+C0006,Lisa Hensley,lisa.hensley@consultco.com,Manager,Cybersecurity,Southeast,North Donnaport,2020-09-22,40,129.04,345.44,72.0,Active
+C0007,Dr. Sharon James,dr..sharon.james@consultco.com,Manager,Cybersecurity,Northeast,Franciscostad,2019-07-01,40,119.36,301.28,72.0,Active
+C0008,Derek Zuniga,derek.zuniga@consultco.com,Analyst,Cybersecurity,West,New Jessica,2021-06-05,40,57.15,188.09,78.0,Active
+C0009,James Mayo,james.mayo@consultco.com,Consultant,Finance Transformation,Southeast,Lake Mark,2021-05-07,40,74.63,204.32,80.0,Active
+C0010,Amy Underwood,amy.underwood@consultco.com,Analyst,Cybersecurity,Midwest,Adamsborough,2022-12-25,40,52.6,179.75,78.0,Active
+C0011,Latoya Robbins,latoya.robbins@consultco.com,Consultant,Risk & Regulatory,Federal,Fostermouth,2017-02-09,40,77.4,208.55,80.0,Active
+C0012,Charles Mcgee,charles.mcgee@consultco.com,Senior Manager,Cloud Engineering,Federal,Hurstfurt,2020-05-06,40,147.3,381.62,65.0,Active
+C0013,Zachary Taylor,zachary.taylor@consultco.com,Manager,Cybersecurity,Northeast,Port Danielburgh,2019-11-23,40,114.24,299.38,72.0,Active
+C0014,Jennifer Brown,jennifer.brown@consultco.com,Senior Manager,Cybersecurity,West,Riceside,2018-10-14,40,154.92,412.74,65.0,Active
+C0015,Alexandra Le,alexandra.le@consultco.com,Consultant,Cloud Engineering,Midwest,Kaylamouth,2021-10-05,40,70.68,201.74,80.0,Active
+C0016,Jeffrey Chavez,jeffrey.chavez@consultco.com,Manager,Cybersecurity,Midwest,Teresaburgh,2024-06-16,40,121.25,338.78,72.0,Active
+C0017,Ashley Garrett,ashley.garrett@consultco.com,Senior Consultant,Cloud Engineering,Midwest,East Nathaniel,2023-05-07,40,95.9,256.69,80.0,Active
+C0018,Troy Nielsen,troy.nielsen@consultco.com,Analyst,Data & AI,Midwest,Tracyville,2024-02-09,40,52.49,172.44,78.0,Active
+C0019,Sherry Decker,sherry.decker@consultco.com,Senior Manager,Risk & Regulatory,Southeast,East Natalieland,2018-01-18,40,139.4,381.18,65.0,Active
+C0020,John Jones,john.jones@consultco.com,Consultant,Cloud Engineering,West,East Donna,2022-07-17,40,75.68,224.77,80.0,Active
+C0021,Carmen Rose,carmen.rose@consultco.com,Manager,Cloud Engineering,Midwest,New Karina,2021-01-06,40,126.03,307.68,72.0,Active
+C0022,Michelle Ross,michelle.ross@consultco.com,Analyst,Risk & Regulatory,Northeast,Samuelhaven,2021-08-29,40,56.96,173.93,78.0,Active
+C0023,David Brown,david.brown@consultco.com,Analyst,Finance Transformation,Midwest,New Jeffrey,2015-03-18,40,51.94,180.5,78.0,Active
+C0024,Mark Perez,mark.perez@consultco.com,Consultant,Risk & Regulatory,Southeast,Chadbury,2023-12-24,40,72.62,219.48,80.0,Active
+C0025,John Ryan,john.ryan@consultco.com,Consultant,Finance Transformation,Northeast,Sanchezfort,2022-03-04,40,70.42,230.89,80.0,Active
+C0026,Cheryl Davis,cheryl.davis@consultco.com,Principal,Cloud Engineering,West,Jenkinston,2019-04-11,40,178.07,510.66,55.0,Active
+C0027,Victoria Garcia,victoria.garcia@consultco.com,Manager,Data & AI,West,Laurenville,2018-12-29,40,119.03,313.16,72.0,Active
+C0028,Connor West,connor.west@consultco.com,Analyst,Cloud Engineering,Federal,Stevenland,2019-03-09,40,54.61,166.67,78.0,Active
+C0029,Scott Pierce,scott.pierce@consultco.com,Consultant,Finance Transformation,Midwest,North Sarabury,2015-07-03,40,71.12,227.27,80.0,Active
+C0030,John Lewis,john.lewis@consultco.com,Manager,Cloud Engineering,West,East Nicholasfurt,2018-12-23,40,118.7,331.62,72.0,Active
+C0031,Richard Gibson,richard.gibson@consultco.com,Senior Consultant,Risk & Regulatory,West,Mooreport,2019-03-13,40,88.68,261.43,80.0,Active
+C0032,Anthony Fitzgerald,anthony.fitzgerald@consultco.com,Analyst,Risk & Regulatory,Midwest,Brianshire,2015-08-09,40,53.5,165.05,78.0,Active
+C0033,Thomas Schmidt,thomas.schmidt@consultco.com,Analyst,Risk & Regulatory,Midwest,Port Jacobland,2015-07-26,40,52.1,186.9,78.0,Active
+C0034,Cynthia Wilson,cynthia.wilson@consultco.com,Senior Consultant,Cloud Engineering,Southeast,New Brooke,2023-10-30,40,96.38,244.77,80.0,Active
+C0035,Jennifer Silva,jennifer.silva@consultco.com,Principal,Cloud Engineering,Midwest,Jamesmouth,2020-03-08,40,193.37,443.29,55.0,Active
+C0036,James Powers,james.powers@consultco.com,Senior Consultant,Cybersecurity,Midwest,Sarahland,2017-12-22,40,101.65,268.04,80.0,Active
+C0037,Marc Hart,marc.hart@consultco.com,Senior Consultant,Finance Transformation,Southeast,New Joseph,2015-12-29,40,92.44,265.88,80.0,Active
+C0038,Shirley Suarez,shirley.suarez@consultco.com,Consultant,Data & AI,Northeast,South Martha,2018-08-31,40,78.92,228.63,80.0,Active
+C0039,Lisa Archer,lisa.archer@consultco.com,Analyst,Data & AI,Midwest,Lake Lisaport,2021-06-26,40,51.56,179.82,78.0,Active
+C0040,Ashley Humphrey,ashley.humphrey@consultco.com,Consultant,Data & AI,West,Lake Angelaview,2017-08-15,40,77.72,224.24,80.0,Active
+C0041,Daniel Cooper,daniel.cooper@consultco.com,Analyst,Cybersecurity,Federal,Williamview,2021-10-26,40,52.63,162.05,78.0,Active
+C0042,Sarah Davis,sarah.davis@consultco.com,Senior Consultant,Cloud Engineering,Southeast,Bradleymouth,2019-03-15,40,100.01,278.07,80.0,Active
+C0043,Mandy Green,mandy.green@consultco.com,Consultant,Data & AI,Federal,Hoffmanville,2022-05-08,40,72.49,215.52,80.0,Active
+C0044,Stephen Mckee,stephen.mckee@consultco.com,Consultant,Finance Transformation,Federal,Brandiberg,2020-05-30,40,70.98,199.34,80.0,Active
+C0045,Andrew Diaz,andrew.diaz@consultco.com,Consultant,Finance Transformation,Federal,West Jasonbury,2024-04-02,40,79.7,223.55,80.0,Active
+C0046,Heather Castro,heather.castro@consultco.com,Principal,Data & AI,Federal,East Michelle,2023-09-04,40,185.56,461.01,55.0,Active
+C0047,Rita Keith,rita.keith@consultco.com,Manager,Data & AI,West,Kimberlychester,2015-03-31,40,117.57,303.91,72.0,Active
+C0048,Sharon Cochran,sharon.cochran@consultco.com,Manager,Data & AI,Southeast,South Monicafort,2017-08-24,40,128.39,311.53,72.0,Active
+C0049,Robert Stevens,robert.stevens@consultco.com,Analyst,Risk & Regulatory,Federal,East Andrew,2018-01-10,40,51.95,166.02,78.0,Active
+C0050,Garrett Lin,garrett.lin@consultco.com,Senior Consultant,Cybersecurity,Federal,Michaelhaven,2024-08-03,40,90.39,256.96,80.0,Active
+C0051,William Herrera,william.herrera@consultco.com,Manager,Data & AI,Federal,West Gregoryview,2024-04-24,40,120.01,306.48,72.0,Active
+C0052,Kyle Reed,kyle.reed@consultco.com,Analyst,Risk & Regulatory,Southeast,Obrienhaven,2022-10-19,40,51.76,179.97,78.0,Active
+C0053,Steven Lee,steven.lee@consultco.com,Analyst,Data & AI,Midwest,Smithside,2015-06-10,40,56.71,177.27,78.0,Active
+C0054,Teresa Mclaughlin,teresa.mclaughlin@consultco.com,Analyst,Finance Transformation,Federal,Jonesmouth,2016-12-14,40,56.9,181.69,78.0,Active
+C0055,Mary Martinez,mary.martinez@consultco.com,Analyst,Cloud Engineering,Northeast,Elizabethmouth,2023-12-04,40,58.76,172.13,78.0,Active
+C0056,Edward Martinez,edward.martinez@consultco.com,Consultant,Risk & Regulatory,Midwest,Byrdburgh,2019-03-03,40,76.95,230.67,80.0,Active
+C0057,Elizabeth Kelley,elizabeth.kelley@consultco.com,Consultant,Finance Transformation,Federal,Jasonshire,2015-01-02,40,69.3,216.9,80.0,Active
+C0058,Erica Ramos,erica.ramos@consultco.com,Senior Consultant,Finance Transformation,Northeast,Leonburgh,2021-09-13,40,89.53,261.57,80.0,Active
+C0059,Diane Beck,diane.beck@consultco.com,Partner,Risk & Regulatory,Midwest,Port Stephaniebury,2021-02-20,40,256.63,655.44,35.0,Active
+C0060,Courtney Gonzalez,courtney.gonzalez@consultco.com,Senior Consultant,Cybersecurity,West,South Cheryl,2015-03-30,40,87.67,248.43,80.0,Active
+C0061,Joy Mercado,joy.mercado@consultco.com,Senior Manager,Data & AI,West,Snyderbury,2020-09-16,40,143.58,396.94,65.0,Active
+C0062,Michael Stafford,michael.stafford@consultco.com,Senior Consultant,Finance Transformation,Federal,Port Ronaldburgh,2023-07-14,40,96.57,261.29,80.0,Active
+C0063,Melissa Marshall,melissa.marshall@consultco.com,Consultant,Finance Transformation,Midwest,South Dennismouth,2020-07-11,40,76.82,227.64,80.0,Active
+C0064,Victoria Larson,victoria.larson@consultco.com,Consultant,Cloud Engineering,Southeast,Salazarhaven,2024-06-03,40,71.84,223.46,80.0,Active
+C0065,Terry Griffin,terry.griffin@consultco.com,Senior Manager,Finance Transformation,Northeast,Colebury,2016-07-30,40,139.6,400.97,65.0,Active
+C0066,Destiny Strickland,destiny.strickland@consultco.com,Analyst,Risk & Regulatory,Federal,West Scott,2019-10-22,40,53.33,165.03,78.0,Active
+C0067,Cynthia Rogers,cynthia.rogers@consultco.com,Principal,Cloud Engineering,Northeast,East Edwardfurt,2023-11-09,40,178.63,448.67,55.0,Active
+C0068,Michelle Brown,michelle.brown@consultco.com,Analyst,Cloud Engineering,Northeast,Perryborough,2019-01-16,40,51.09,165.89,78.0,Active
+C0069,Jean Carrillo,jean.carrillo@consultco.com,Analyst,Cloud Engineering,Midwest,Port Nicoleshire,2024-05-19,40,56.59,172.02,78.0,Active
+C0070,Aaron Bell,aaron.bell@consultco.com,Consultant,Finance Transformation,Midwest,Medinaside,2022-06-22,40,79.5,227.08,80.0,Active
+C0071,Stephanie Freeman,stephanie.freeman@consultco.com,Analyst,Cloud Engineering,Northeast,Johnsonmouth,2017-09-15,40,52.68,167.98,78.0,Active
+C0072,Rebecca Ramsey,rebecca.ramsey@consultco.com,Senior Consultant,Finance Transformation,Midwest,New Amanda,2023-05-03,40,88.15,259.64,80.0,Active
+C0073,Leslie Alvarado,leslie.alvarado@consultco.com,Senior Consultant,Finance Transformation,Northeast,Taylormouth,2015-11-01,40,100.07,246.0,80.0,Active
+C0074,David Murphy,david.murphy@consultco.com,Principal,Cybersecurity,Northeast,Kathleenfurt,2019-07-05,40,195.17,505.6,55.0,Active
+C0075,Trevor Fisher,trevor.fisher@consultco.com,Partner,Data & AI,Federal,Smithside,2023-04-13,40,250.73,639.25,35.0,Active
+C0076,Trevor Walker,trevor.walker@consultco.com,Manager,Cybersecurity,Northeast,Port Anthonybury,2015-09-06,40,120.69,325.74,72.0,Active
+C0077,Alex Hernandez,alex.hernandez@consultco.com,Senior Manager,Finance Transformation,Midwest,New Staciemouth,2016-04-02,40,147.24,403.82,65.0,Active
+C0078,Pamela Jackson,pamela.jackson@consultco.com,Consultant,Risk & Regulatory,Northeast,Port Loriport,2021-01-08,40,74.73,212.14,80.0,Active
+C0079,Alexander Collins,alexander.collins@consultco.com,Analyst,Data & AI,Southeast,Sandersborough,2021-09-19,40,53.82,170.17,78.0,Active
+C0080,Michael Burton,michael.burton@consultco.com,Consultant,Risk & Regulatory,West,Melissaville,2016-01-05,40,72.56,230.44,80.0,Active
+C0081,Kylie Williams,kylie.williams@consultco.com,Principal,Finance Transformation,Midwest,Caseymouth,2020-04-13,40,179.92,477.69,55.0,Active
+C0082,Jason Henry,jason.henry@consultco.com,Senior Manager,Cloud Engineering,West,Cynthiamouth,2019-04-20,40,157.31,397.07,65.0,Active
+C0083,Jessica Gross,jessica.gross@consultco.com,Senior Consultant,Risk & Regulatory,Southeast,Christinaside,2024-07-28,40,98.57,252.38,80.0,Active
+C0084,Julie Petersen,julie.petersen@consultco.com,Manager,Cloud Engineering,Federal,Melissaland,2020-11-15,40,112.94,330.95,72.0,Active
+C0085,Jerry Christensen,jerry.christensen@consultco.com,Analyst,Cybersecurity,West,Rogersfort,2020-08-25,40,51.34,187.21,78.0,Active
+C0086,Catherine Lewis,catherine.lewis@consultco.com,Analyst,Finance Transformation,Federal,Joshuaview,2022-11-29,40,57.65,177.62,78.0,Active
+C0087,Kellie Lee,kellie.lee@consultco.com,Senior Manager,Finance Transformation,West,Freemanbury,2017-05-24,40,160.7,379.41,65.0,Active
+C0088,Maria Henry,maria.henry@consultco.com,Senior Consultant,Risk & Regulatory,Northeast,West Jeffreybury,2022-11-12,40,96.77,251.06,80.0,Active
+C0089,Kevin Kennedy,kevin.kennedy@consultco.com,Senior Consultant,Risk & Regulatory,Midwest,Barajasside,2020-04-06,40,94.48,265.96,80.0,Active
+C0090,Michael Nelson,michael.nelson@consultco.com,Manager,Finance Transformation,West,Lake Jamesville,2017-06-29,40,119.85,330.18,72.0,Active
+C0091,Tiffany Vaughn,tiffany.vaughn@consultco.com,Principal,Finance Transformation,Northeast,Hillshire,2016-11-24,40,173.67,443.67,55.0,Active
+C0092,Kelly Campbell,kelly.campbell@consultco.com,Manager,Cybersecurity,Midwest,West Jeremy,2015-12-31,40,125.27,333.9,72.0,Active
+C0093,Adrian Ferguson,adrian.ferguson@consultco.com,Consultant,Cybersecurity,Federal,New Kellyberg,2017-09-20,40,78.15,207.11,80.0,Active
+C0094,Nicole Garcia,nicole.garcia@consultco.com,Consultant,Cloud Engineering,Southeast,Taylormouth,2015-02-14,40,70.89,202.88,80.0,Active
+C0095,Vincent King,vincent.king@consultco.com,Principal,Cloud Engineering,Midwest,Port Cameronfort,2023-07-19,40,181.55,492.46,55.0,Active
+C0096,Mark Brown,mark.brown@consultco.com,Senior Consultant,Finance Transformation,Federal,Christopherbury,2016-06-24,40,99.26,264.13,80.0,Active
+C0097,Phillip Obrien,phillip.obrien@consultco.com,Consultant,Cybersecurity,Federal,Port Alexandra,2022-11-04,40,77.61,230.52,80.0,Active
+C0098,Jeremy Dalton,jeremy.dalton@consultco.com,Analyst,Data & AI,Federal,Ashleyton,2024-10-25,40,56.21,164.41,78.0,Active
+C0099,Natalie Meza,natalie.meza@consultco.com,Senior Consultant,Risk & Regulatory,West,West Donna,2017-01-22,40,87.59,263.06,80.0,Active
+C0100,Christopher Jones,christopher.jones@consultco.com,Senior Manager,Cloud Engineering,Southeast,Norrisfort,2015-01-10,40,149.01,391.35,65.0,Active
+C0101,David Mann,david.mann@consultco.com,Consultant,Cloud Engineering,Federal,Jonesbury,2021-12-21,40,78.38,201.6,80.0,Active
+C0102,Rachel Weber,rachel.weber@consultco.com,Partner,Risk & Regulatory,Federal,South Danny,2021-07-22,40,231.7,658.69,35.0,Active
+C0103,Chase Baker,chase.baker@consultco.com,Analyst,Cybersecurity,Federal,East Laurashire,2016-05-30,40,56.46,179.2,78.0,Active
+C0104,Jessica Harrison,jessica.harrison@consultco.com,Analyst,Cybersecurity,Federal,Benderhaven,2018-01-06,40,50.86,167.74,78.0,Active
+C0105,Jessica George,jessica.george@consultco.com,Analyst,Finance Transformation,West,Cassandratown,2023-10-27,40,52.34,186.5,78.0,Active
+C0106,Vernon Huff,vernon.huff@consultco.com,Manager,Finance Transformation,Northeast,Port Emilyview,2020-09-14,40,110.5,301.69,72.0,Active
+C0107,Pamela Thompson,pamela.thompson@consultco.com,Senior Consultant,Finance Transformation,Federal,Moonburgh,2020-02-23,40,91.03,279.81,80.0,Active
+C0108,Jessica Olsen DVM,jessica.olsen.dvm@consultco.com,Analyst,Cybersecurity,Federal,Cookville,2019-08-30,40,58.76,182.62,78.0,Active
+C0109,Erin Steele,erin.steele@consultco.com,Manager,Finance Transformation,Federal,Cervantesside,2017-11-09,40,111.17,309.49,72.0,Active
+C0110,Brandon King,brandon.king@consultco.com,Analyst,Cybersecurity,Midwest,Hancocktown,2016-02-24,40,57.16,178.64,78.0,Active
+C0111,Kimberly Gutierrez,kimberly.gutierrez@consultco.com,Senior Manager,Cloud Engineering,Northeast,Cindyfort,2016-11-10,40,155.63,375.6,65.0,Active
+C0112,Olivia Harris,olivia.harris@consultco.com,Consultant,Risk & Regulatory,West,Samuelfort,2020-06-12,40,80.76,218.84,80.0,Active
+C0113,William Lynch,william.lynch@consultco.com,Analyst,Risk & Regulatory,West,West Andrea,2017-05-16,40,50.97,185.76,78.0,Active
+C0114,Anna Gay,anna.gay@consultco.com,Manager,Cloud Engineering,Northeast,Valentineberg,2024-01-20,40,112.16,308.54,72.0,Active
+C0115,Dr. Jordan Hill PhD,dr..jordan.hill.phd@consultco.com,Partner,Cloud Engineering,Midwest,South Andrea,2024-09-20,40,250.91,638.64,35.0,Active
+C0116,Thomas Romero,thomas.romero@consultco.com,Senior Consultant,Cloud Engineering,Northeast,West Kendrachester,2023-09-20,40,101.78,256.58,80.0,Active
+C0117,Richard Adams,richard.adams@consultco.com,Senior Consultant,Cloud Engineering,West,Maryshire,2015-01-10,40,97.27,283.68,80.0,Active
+C0118,Mrs. Brittany Ryan MD,mrs..brittany.ryan.md@consultco.com,Analyst,Cloud Engineering,Midwest,Gibsonmouth,2020-06-22,40,54.16,174.28,78.0,Active
+C0119,Veronica Allen,veronica.allen@consultco.com,Analyst,Finance Transformation,Northeast,Williamsfort,2018-10-19,40,53.05,169.53,78.0,Active
+C0120,Roberta Hughes,roberta.hughes@consultco.com,Consultant,Cybersecurity,West,South Tammie,2021-07-31,40,76.62,211.97,80.0,Active
+C0121,Vincent Rivera,vincent.rivera@consultco.com,Consultant,Finance Transformation,Southeast,Garciamouth,2015-12-30,40,76.06,208.71,80.0,Active
+C0122,Charles Pitts,charles.pitts@consultco.com,Analyst,Data & AI,Midwest,South Kimberlyview,2024-08-14,40,54.77,167.32,78.0,Active
+C0123,Michael Santos,michael.santos@consultco.com,Senior Consultant,Data & AI,Midwest,Finleyfort,2023-06-13,40,98.07,271.27,80.0,Active
+C0124,Amanda Jones,amanda.jones@consultco.com,Manager,Cybersecurity,Southeast,Wendyland,2021-04-05,40,125.52,327.56,72.0,Active
+C0125,Brett Schultz,brett.schultz@consultco.com,Consultant,Cloud Engineering,West,Jacksonport,2023-08-27,40,73.33,215.44,80.0,Active
+C0126,Amber Flynn,amber.flynn@consultco.com,Manager,Cloud Engineering,Federal,Ryanbury,2017-11-28,40,128.08,325.19,72.0,Active
+C0127,Kylie Sparks,kylie.sparks@consultco.com,Senior Consultant,Data & AI,West,New Monicabury,2016-09-07,40,92.18,279.31,80.0,Active
+C0128,Mr. David Little MD,mr..david.little.md@consultco.com,Senior Consultant,Risk & Regulatory,Northeast,Santanaside,2021-08-12,40,88.5,279.5,80.0,Active
+C0129,Jeremy Reed,jeremy.reed@consultco.com,Analyst,Risk & Regulatory,Southeast,Vaughnmouth,2020-10-29,40,53.54,165.84,78.0,Active
+C0130,Christina Cruz,christina.cruz@consultco.com,Consultant,Risk & Regulatory,West,South Ashley,2019-10-17,40,69.18,226.25,80.0,Active
+C0131,Wendy Phillips,wendy.phillips@consultco.com,Senior Manager,Cloud Engineering,Southeast,Hillshire,2024-09-12,40,141.69,401.37,65.0,Active
+C0132,Paula Beltran,paula.beltran@consultco.com,Analyst,Cloud Engineering,Southeast,Wallport,2024-01-12,40,59.03,188.87,78.0,Active
+C0133,Crystal Pham,crystal.pham@consultco.com,Manager,Cloud Engineering,Southeast,New John,2017-03-04,40,123.6,335.68,72.0,Active
+C0134,Patricia Becker,patricia.becker@consultco.com,Consultant,Finance Transformation,West,Lake Debbieport,2016-05-10,40,69.13,204.99,80.0,Active
+C0135,Amanda Diaz,amanda.diaz@consultco.com,Senior Consultant,Cloud Engineering,Northeast,Markchester,2016-04-20,40,89.92,279.26,80.0,Active
+C0136,Carlos Ryan,carlos.ryan@consultco.com,Partner,Finance Transformation,Midwest,Mariaview,2024-08-19,40,253.02,674.03,35.0,Active
+C0137,Terry Coffey,terry.coffey@consultco.com,Analyst,Cloud Engineering,Midwest,Lindamouth,2017-12-05,40,54.05,163.24,78.0,Active
+C0138,Brenda Levy,brenda.levy@consultco.com,Manager,Risk & Regulatory,Midwest,Coffeyside,2023-07-13,40,119.41,306.83,72.0,Active
+C0139,Richard Smith,richard.smith@consultco.com,Analyst,Data & AI,Federal,Richardsonview,2020-04-27,40,50.99,167.52,78.0,Active
+C0140,Samantha Bentley,samantha.bentley@consultco.com,Consultant,Risk & Regulatory,Midwest,South Angel,2016-01-28,40,76.04,214.77,80.0,Active

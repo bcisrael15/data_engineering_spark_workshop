@@ -1,0 +1,26 @@
+client_id,client_name,industry,segment,region
+CL001,Atlas National Bank,Banking,Enterprise,Southeast
+CL002,Cornerstone Financial Group,Banking,Mid-Market,Southeast
+CL003,Meridian Trust Bank,Banking,Mid-Market,Midwest
+CL004,Beacon Community Bank,Banking,Mid-Market,West
+CL005,Harbor Point Bancorp,Banking,Mid-Market,West
+CL006,Pinnacle Credit Union,Banking,Enterprise,Northeast
+CL007,Halcyon Capital Partners,Capital Markets,Enterprise,Federal
+CL008,Sterling & Reed Securities,Capital Markets,Mid-Market,Southeast
+CL009,Ironwood Investment Bank,Capital Markets,Enterprise,Midwest
+CL010,Evergreen Asset Management,Asset Management,Mid-Market,West
+CL011,Bluepoint Capital Advisors,Asset Management,Enterprise,Midwest
+CL012,Redwood Wealth Partners,Asset Management,Enterprise,Federal
+CL013,Guardian Mutual Insurance,Insurance,Mid-Market,Southeast
+CL014,Sentinel Life & Casualty,Insurance,Enterprise,Southeast
+CL015,Keystone Insurance Group,Insurance,Enterprise,Midwest
+CL016,Cardinal Underwriters,Insurance,Enterprise,Northeast
+CL017,PayBridge Technologies,Fintech,Mid-Market,West
+CL018,Ledgerline Fintech,Fintech,Enterprise,West
+CL019,NovaPay Systems,Fintech,Enterprise,Southeast
+CL020,Vantage Mortgage Corp,Banking,Enterprise,Northeast
+CL021,State Treasury Office,Public Sector,Public Sector,West
+CL022,Federal Financial Oversight Agency,Public Sector,Public Sector,Federal
+CL023,Municipal Pension Board,Public Sector,Public Sector,West
+CL024,Department of Financial Services,Public Sector,Public Sector,Midwest
+CL025,Summit Federal Savings,Banking,Enterprise,Northeast

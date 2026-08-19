@@ -1,0 +1,56 @@
+# =============================================================================
+# Databricks Asset Bundle (DAB) — the deployment unit for the whole workshop.
+#
+# One `databricks bundle deploy` ships: the SDP pipeline, the setup job, and all
+# the notebook/source files, to whichever target (dev / prod) you choose.
+#
+# This is Section 3 of the workshop (CI/CD for pipelines). See README.md.
+# =============================================================================
+bundle:
+  name: data_engineering_spark_workshop
+
+# ---- Variables: everything environment-specific lives here, not in code ------
+variables:
+  catalog:
+    description: Unity Catalog to deploy into.
+    default: main
+  schema:
+    description: Schema (a.k.a. pipeline target) for the workshop tables.
+    default: spark_workshop
+  notifications_email:
+    description: Where pipeline/job failure alerts go. Override per target.
+    default: workshop-alerts@example.com
+
+# ---- Pull in resource definitions (pipeline, jobs) ---------------------------
+include:
+  - resources/*.yml
+
+# ---- Don't sync the local-only data-generation venv to the workspace ---------
+sync:
+  exclude:
+    - ".venv/**"
+    - "**/__pycache__/**"
+
+# ---- Targets: dev is the default; prod is locked down ------------------------
+targets:
+  dev:
+    # development mode: resources are prefixed with your username, pipelines run
+    # in development mode (fast iteration, no full-refresh cost), jobs are paused.
+    mode: development
+    default: true
+    workspace:
+      # TODO: set your workspace URL, e.g. https://<id>.cloud.databricks.com
+      host: https://CHANGE-ME.cloud.databricks.com
+
+  prod:
+    # production mode: no username prefixing, runs as the deploying identity (or a
+    # service principal in CI), jobs unpaused. Deployed from CI/CD, not laptops.
+    mode: production
+    workspace:
+      host: https://CHANGE-ME.cloud.databricks.com
+      root_path: /Shared/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      schema: spark_workshop_prod
+    # In CI, uncomment and set the service principal that owns prod resources:
+    # run_as:
+    #   service_principal_name: <sp-application-id>

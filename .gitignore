@@ -1,0 +1,14 @@
+# Local-only Python venv used to (re)generate the synthetic data
+.venv/
+__pycache__/
+*.pyc
+
+# Databricks Asset Bundle build artifacts
+.databricks/
+bundle.lock.json
+
+# OS
+.DS_Store
+
+# NOTE: data/ IS intentionally committed -- the synthetic CSVs are the dataset the
+# tutorial reads, so it runs with nothing to install or download.

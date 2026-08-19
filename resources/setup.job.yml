@@ -1,0 +1,33 @@
+# -----------------------------------------------------------------------------
+# Setup job: creates the schema + landing Volume, copies the committed CSVs from
+# the deployed bundle files into that Volume, then triggers the SDP pipeline.
+#
+# Run once after `databricks bundle deploy`:
+#   databricks bundle run setup_workshop_data
+# -----------------------------------------------------------------------------
+resources:
+  jobs:
+    setup_workshop_data:
+      name: "[${bundle.target}] Setup — load workshop data & run pipeline"
+
+      tasks:
+        # 1) Create schema + Volume, land the CSVs.
+        - task_key: load_data
+          notebook_task:
+            notebook_path: ../notebooks/00_setup_load_data.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+          # Serverless job compute. If serverless jobs are not enabled in your workspace,
+          # replace this with a `job_cluster` (see README troubleshooting).
+
+        # 2) Kick off the pipeline once data has landed.
+        - task_key: run_pipeline
+          depends_on:
+            - task_key: load_data
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.finance_utilization.id}
+
+      email_notifications:
+        on_failure:
+          - ${var.notifications_email}

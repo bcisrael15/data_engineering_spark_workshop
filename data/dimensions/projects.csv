@@ -1,0 +1,61 @@
+project_id,project_name,client_id,practice,project_type,engagement_partner_id,start_date,planned_end_date,status,budget_hours,budget_amount_usd,billing_currency
+PRJ0001,Keystone Customer 360 Platform,CL015,Data & AI,Retainer,C0059,2025-04-02,2025-06-25,Active,3674,1140054.5,USD
+PRJ0002,Cardinal Real-Time Payments Platform,CL016,Cloud Engineering,Fixed Fee,C0075,2025-01-14,2025-08-05,Active,7104,2245881.69,USD
+PRJ0003,Municipal Fraud Analytics Platform,CL023,Data & AI,Fixed Fee,C0102,2025-04-10,2026-01-01,Active,5212,1702656.91,USD
+PRJ0004,Meridian Real-Time Payments Platform,CL003,Cloud Engineering,Retainer,C0081,2024-10-24,2025-04-10,Active,5407,1651353.17,USD
+PRJ0005,Summit Risk Data Aggregation (BCBS 239),CL025,Risk & Regulatory,Time & Materials,C0095,2024-09-16,2025-02-03,Active,6678,2103559.01,USD
+PRJ0006,Ironwood Finance Data Lakehouse,CL009,Data & AI,Time & Materials,C0102,2025-03-19,2025-06-18,On Hold,4360,1259909.09,USD
+PRJ0007,Summit Finance Data Lakehouse,CL025,Data & AI,Time & Materials,C0074,2025-04-09,2026-01-07,Active,2390,763290.03,USD
+PRJ0008,Meridian Customer 360 Platform,CL003,Data & AI,Time & Materials,C0136,2024-11-13,2025-07-09,Active,2569,827881.6,USD
+PRJ0009,Atlas ESG Reporting Data Mart,CL001,Finance Transformation,Fixed Fee,C0035,2024-12-08,2025-03-09,On Hold,3330,1024076.77,USD
+PRJ0010,Ledgerline Regulatory Reporting Modernization,CL018,Risk & Regulatory,Time & Materials,C0095,2024-10-04,2025-06-13,Active,6075,1944529.49,USD
+PRJ0011,Cornerstone Cloud Migration Program,CL002,Cloud Engineering,Fixed Fee,C0115,2025-04-17,2025-11-06,On Hold,2329,560008.08,USD
+PRJ0012,Guardian Customer 360 Platform,CL013,Data & AI,Time & Materials,C0074,2024-11-13,2025-02-05,Active,6221,2050214.46,USD
+PRJ0013,PayBridge CCAR Stress Testing Automation,CL017,Risk & Regulatory,Time & Materials,C0067,2024-12-29,2025-08-31,On Hold,4479,1457173.08,USD
+PRJ0014,Sterling AML Transaction Monitoring,CL008,Data & AI,Time & Materials,C0059,2024-09-24,2025-03-04,On Hold,1447,475564.88,USD
+PRJ0015,Harbor Zero Trust Security Program,CL005,Cybersecurity,Time & Materials,C0095,2025-04-03,2025-08-28,Active,3928,1259879.13,USD
+PRJ0016,Summit Data Governance & Lineage,CL025,Data & AI,Fixed Fee,C0035,2024-10-03,2025-03-13,Active,4552,1354161.7,USD
+PRJ0017,Summit Data Governance & Lineage,CL025,Data & AI,Time & Materials,C0074,2024-12-19,2025-07-03,Active,1046,346780.25,USD
+PRJ0018,Guardian Cloud Migration Program,CL013,Cloud Engineering,Time & Materials,C0026,2025-02-10,2025-07-14,Active,1209,314579.27,USD
+PRJ0019,Atlas ESG Reporting Data Mart,CL001,Finance Transformation,Fixed Fee,C0067,2025-02-27,2025-09-18,On Hold,7117,2007265.71,USD
+PRJ0020,Department Customer 360 Platform,CL024,Data & AI,Time & Materials,C0059,2025-04-17,2025-10-23,Active,7855,2589790.99,USD
+PRJ0021,Pinnacle Regulatory Capital Reporting,CL006,Finance Transformation,Fixed Fee,C0075,2024-12-11,2025-08-27,Active,2864,899959.86,USD
+PRJ0022,Keystone Regulatory Reporting Modernization,CL015,Risk & Regulatory,Fixed Fee,C0059,2025-02-27,2025-07-17,Active,6924,1885053.7,USD
+PRJ0023,Beacon Regulatory Reporting Modernization,CL004,Risk & Regulatory,Time & Materials,C0081,2024-10-08,2025-02-18,Active,1048,334518.92,USD
+PRJ0024,Vantage Regulatory Capital Reporting,CL020,Finance Transformation,Retainer,C0136,2024-12-10,2025-06-03,Active,7629,2345610.42,USD
+PRJ0025,State Fraud Analytics Platform,CL021,Data & AI,Fixed Fee,C0046,2024-09-24,2025-05-20,Active,4080,1208565.66,USD
+PRJ0026,Meridian Finance Data Lakehouse,CL003,Data & AI,Retainer,C0075,2024-12-28,2025-09-20,Active,6368,1804036.88,USD
+PRJ0027,Atlas Data Governance & Lineage,CL001,Data & AI,Time & Materials,C0026,2024-12-08,2025-03-16,Active,2773,733754.27,USD
+PRJ0028,Cornerstone Fraud Analytics Platform,CL002,Data & AI,Time & Materials,C0067,2025-04-19,2025-10-18,On Hold,6447,1580134.22,USD
+PRJ0029,Meridian Data Governance & Lineage,CL003,Data & AI,Time & Materials,C0095,2024-09-08,2024-12-08,Completed,7243,1888264.98,USD
+PRJ0030,Guardian CCAR Stress Testing Automation,CL013,Risk & Regulatory,Fixed Fee,C0059,2024-11-29,2025-04-04,Active,3682,884291.47,USD
+PRJ0031,Harbor Regulatory Reporting Modernization,CL005,Risk & Regulatory,Time & Materials,C0026,2024-12-17,2025-04-01,Active,4360,1259822.87,USD
+PRJ0032,Sentinel Data Governance & Lineage,CL014,Data & AI,Time & Materials,C0046,2025-04-19,2025-10-11,Active,6824,1815421.85,USD
+PRJ0033,Municipal AML Transaction Monitoring,CL023,Data & AI,Retainer,C0095,2025-03-27,2025-12-04,Active,5656,1486539.83,USD
+PRJ0034,Guardian Regulatory Reporting Modernization,CL013,Risk & Regulatory,Time & Materials,C0046,2024-09-25,2025-03-19,Active,4009,1247423.62,USD
+PRJ0035,Sterling Cloud Migration Program,CL008,Cloud Engineering,Time & Materials,C0136,2025-02-13,2025-05-08,Active,7399,1782611.31,USD
+PRJ0036,Beacon Cloud Migration Program,CL004,Cloud Engineering,Time & Materials,C0035,2025-01-10,2025-08-15,Active,5189,1370746.43,USD
+PRJ0037,Ledgerline Real-Time Payments Platform,CL018,Cloud Engineering,Time & Materials,C0075,2025-04-25,2025-10-17,Active,635,206588.96,USD
+PRJ0038,Municipal Data Governance & Lineage,CL023,Data & AI,Time & Materials,C0059,2024-11-26,2025-08-26,On Hold,6930,1839404.59,USD
+PRJ0039,Summit Actuarial Modeling Uplift,CL025,Finance Transformation,Time & Materials,C0095,2024-12-06,2025-08-22,On Hold,7886,2177747.35,USD
+PRJ0040,Sentinel Real-Time Payments Platform,CL014,Cloud Engineering,Time & Materials,C0075,2024-10-16,2025-01-29,Active,5045,1319951.45,USD
+PRJ0041,State Cloud Migration Program,CL021,Cloud Engineering,Time & Materials,C0067,2024-09-30,2025-06-09,Active,820,225211.25,USD
+PRJ0042,PayBridge Data Governance & Lineage,CL017,Data & AI,Fixed Fee,C0102,2025-03-25,2025-11-25,Active,5839,1832617.09,USD
+PRJ0043,Beacon Actuarial Modeling Uplift,CL004,Finance Transformation,Time & Materials,C0091,2024-12-20,2025-04-25,Active,1532,389697.7,USD
+PRJ0044,Vantage Customer 360 Platform,CL020,Data & AI,Retainer,C0136,2025-02-08,2025-05-24,Active,7939,1908541.64,USD
+PRJ0045,Keystone Actuarial Modeling Uplift,CL015,Finance Transformation,Time & Materials,C0035,2025-02-03,2025-07-07,On Hold,1539,507454.81,USD
+PRJ0046,Harbor Actuarial Modeling Uplift,CL005,Finance Transformation,Time & Materials,C0074,2025-01-23,2025-05-22,Active,2621,642281.21,USD
+PRJ0047,Ironwood Zero Trust Security Program,CL009,Cybersecurity,Time & Materials,C0026,2024-09-06,2025-06-06,Active,6788,1641447.38,USD
+PRJ0048,Federal Regulatory Capital Reporting,CL022,Finance Transformation,Time & Materials,C0046,2025-03-10,2025-11-10,Active,2477,745767.76,USD
+PRJ0049,NovaPay Zero Trust Security Program,CL019,Cybersecurity,Retainer,C0059,2024-10-29,2025-04-29,On Hold,5970,1771261.86,USD
+PRJ0050,Beacon CCAR Stress Testing Automation,CL004,Risk & Regulatory,Time & Materials,C0026,2024-10-01,2025-06-17,On Hold,4407,1063175.48,USD
+PRJ0051,Bluepoint CCAR Stress Testing Automation,CL011,Risk & Regulatory,Fixed Fee,C0091,2025-01-15,2025-10-08,Active,1296,426339.47,USD
+PRJ0052,Redwood Risk Data Aggregation (BCBS 239),CL012,Risk & Regulatory,Fixed Fee,C0091,2024-09-17,2025-02-18,Active,7715,1989267.82,USD
+PRJ0053,Summit Regulatory Capital Reporting,CL025,Finance Transformation,Fixed Fee,C0115,2025-03-05,2025-07-09,Active,2169,622459.81,USD
+PRJ0054,PayBridge CCAR Stress Testing Automation,CL017,Risk & Regulatory,Fixed Fee,C0091,2024-10-21,2025-03-31,Active,4425,1390209.51,USD
+PRJ0055,Department Customer 360 Platform,CL024,Data & AI,Fixed Fee,C0095,2024-10-23,2025-04-09,On Hold,1374,453965.93,USD
+PRJ0056,Guardian Cloud Migration Program,CL013,Cloud Engineering,Retainer,C0074,2025-03-30,2025-06-22,Active,2112,663928.4,USD
+PRJ0057,Summit CCAR Stress Testing Automation,CL025,Risk & Regulatory,Time & Materials,C0091,2024-11-19,2025-07-15,Active,5922,1946899.6,USD
+PRJ0058,Ironwood Actuarial Modeling Uplift,CL009,Finance Transformation,Retainer,C0026,2024-10-06,2025-04-13,Active,4899,1376197.68,USD
+PRJ0059,Guardian AML Transaction Monitoring,CL013,Data & AI,Time & Materials,C0067,2025-04-06,2025-07-06,Active,2055,570715.83,USD
+PRJ0060,Ironwood Risk Data Aggregation (BCBS 239),CL009,Risk & Regulatory,Time & Materials,C0026,2024-09-01,2025-01-19,On Hold,5665,1551914.15,USD
