@@ -2,18 +2,19 @@
 # MAGIC %md
 # MAGIC # Bronze — raw ingestion
 # MAGIC
-# MAGIC **Lakeflow SDP** (Spark Declarative Pipelines — formerly *Delta Live Tables* /
-# MAGIC *DLT*; the Python API is still imported as `dlt`). You declare the tables you
-# MAGIC *want*; the pipeline engine works out the order, incremental processing,
-# MAGIC checkpoints, and retries.
+# MAGIC **Lakeflow declarative pipelines** (the engine contributed to Apache Spark as
+# MAGIC *Spark Declarative Pipelines*). You declare the tables you *want*; the pipeline
+# MAGIC engine works out the order, incremental processing, checkpoints, and retries.
 # MAGIC
-# MAGIC Two ingestion styles live side by side here:
-# MAGIC * **Streaming tables** (`spark.readStream` + Auto Loader) for the append-only
-# MAGIC   `time_entries` feed — new weekly files are picked up incrementally.
-# MAGIC * **Materialized views** (`spark.read`) for the small reference dimensions.
+# MAGIC The Python API is `pyspark.pipelines`, imported as `dp`:
+# MAGIC * `@dp.table` — a **streaming table** (append/incremental).
+# MAGIC * `@dp.materialized_view` — a **batch** table, recomputed from its sources.
+# MAGIC
+# MAGIC > 📎 You'll still see the older `import dlt` / `@dlt.table` API in existing code;
+# MAGIC > it maps 1:1 (`dlt.read_stream` → `spark.readStream.table`, etc.).
 
 # COMMAND ----------
-import dlt
+from pyspark import pipelines as dp
 from pyspark.sql import functions as F
 
 # Pipeline configuration (set in resources/finance_utilization.pipeline.yml).
@@ -28,11 +29,11 @@ TIME_ENTRIES_PATH = f"{LANDING_ROOT}/time_entries"
 # MAGIC %md
 # MAGIC ## Streaming ingest: `bronze_time_entries` (Auto Loader)
 # MAGIC Auto Loader (`cloudFiles`) tracks which files it has already seen, so each
-# MAGIC pipeline run only processes *new* weekly CSVs. In SDP the checkpoint/schema
-# MAGIC location is managed for you — no manual `checkpointLocation` needed.
+# MAGIC pipeline run only processes *new* weekly CSVs. In a pipeline the checkpoint /
+# MAGIC schema location is managed for you — no manual `checkpointLocation` needed.
 
 # COMMAND ----------
-@dlt.table(
+@dp.table(
     name="bronze_time_entries",
     comment="Raw weekly timesheet rows, ingested incrementally from the landing volume via Auto Loader.",
     table_properties={"quality": "bronze"},
@@ -59,7 +60,7 @@ def bronze_time_entries():
 # COMMAND ----------
 # MAGIC %md
 # MAGIC ## Batch ingest: reference dimensions (Materialized Views)
-# MAGIC These are small and change slowly, so a full refresh each run is fine.
+# MAGIC These are small and change slowly, so a full recompute each run is fine.
 
 # COMMAND ----------
 def _read_dim(filename: str):
@@ -71,25 +72,25 @@ def _read_dim(filename: str):
     )
 
 
-@dlt.table(name="bronze_consultants", comment="Workforce reference data.",
-           table_properties={"quality": "bronze"})
+@dp.materialized_view(name="bronze_consultants", comment="Workforce reference data.",
+                      table_properties={"quality": "bronze"})
 def bronze_consultants():
     return _read_dim("consultants.csv")
 
 
-@dlt.table(name="bronze_clients", comment="Client reference data.",
-           table_properties={"quality": "bronze"})
+@dp.materialized_view(name="bronze_clients", comment="Client reference data.",
+                      table_properties={"quality": "bronze"})
 def bronze_clients():
     return _read_dim("clients.csv")
 
 
-@dlt.table(name="bronze_projects", comment="Engagement / project reference data.",
-           table_properties={"quality": "bronze"})
+@dp.materialized_view(name="bronze_projects", comment="Engagement / project reference data.",
+                      table_properties={"quality": "bronze"})
 def bronze_projects():
     return _read_dim("projects.csv")
 
 
-@dlt.table(name="bronze_opportunities", comment="Sales pipeline (future demand).",
-           table_properties={"quality": "bronze"})
+@dp.materialized_view(name="bronze_opportunities", comment="Sales pipeline (future demand).",
+                      table_properties={"quality": "bronze"})
 def bronze_opportunities():
     return _read_dim("opportunities.csv")

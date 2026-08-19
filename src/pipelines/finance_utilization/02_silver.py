@@ -3,11 +3,11 @@
 # MAGIC # Silver — cleaned & validated
 # MAGIC
 # MAGIC Silver is where we enforce **data quality** and shape data into trustworthy,
-# MAGIC analytics-ready tables. SDP **expectations** (`@dlt.expect*`) declare the rules;
-# MAGIC the pipeline tracks pass/fail rates and (optionally) drops or fails on bad rows.
+# MAGIC analytics-ready tables. **Expectations** (`@dp.expect*`) declare the rules; the
+# MAGIC pipeline tracks pass/fail rates and (optionally) drops or fails on bad rows.
 
 # COMMAND ----------
-import dlt
+from pyspark import pipelines as dp
 from pyspark.sql import functions as F
 
 
@@ -17,22 +17,22 @@ from pyspark.sql import functions as F
 # MAGIC * `expect_or_drop` — drop rows that violate the rule (bad data quarantined out).
 # MAGIC * `expect` — record a warning but keep the row.
 # MAGIC
-# MAGIC We read the bronze streaming table with `dlt.read_stream(...)`, which keeps the
-# MAGIC incremental (append) semantics flowing through the pipeline.
+# MAGIC We read the bronze streaming table with `spark.readStream.table(...)`, which
+# MAGIC keeps the incremental (append) semantics flowing through the pipeline.
 
 # COMMAND ----------
-@dlt.table(
+@dp.table(
     name="silver_time_entries",
     comment="Validated timesheet entries: known hours range, valid charge codes.",
     table_properties={"quality": "silver"},
 )
-@dlt.expect_or_drop("valid_hours", "hours > 0 AND hours <= 40")
-@dlt.expect_or_drop("has_consultant", "consultant_id IS NOT NULL")
-@dlt.expect_or_drop("valid_week", "week_start_date IS NOT NULL")
-@dlt.expect("billable_has_project", "charge_code != 'BILLABLE' OR project_id IS NOT NULL")
+@dp.expect_or_drop("valid_hours", "hours > 0 AND hours <= 40")
+@dp.expect_or_drop("has_consultant", "consultant_id IS NOT NULL")
+@dp.expect_or_drop("valid_week", "week_start_date IS NOT NULL")
+@dp.expect("billable_has_project", "charge_code != 'BILLABLE' OR project_id IS NOT NULL")
 def silver_time_entries():
     return (
-        dlt.read_stream("bronze_time_entries")
+        spark.readStream.table("bronze_time_entries")
         # empty project_id string -> proper NULL
         .withColumn(
             "project_id",
@@ -53,15 +53,15 @@ def silver_time_entries():
 # MAGIC A materialized view; we add a couple of derived attributes used downstream.
 
 # COMMAND ----------
-@dlt.table(
+@dp.materialized_view(
     name="silver_consultants",
     comment="Consultants with standard weekly cost and a tenure bucket.",
     table_properties={"quality": "silver"},
 )
-@dlt.expect_or_drop("valid_capacity", "weekly_capacity_hours > 0")
+@dp.expect_or_drop("valid_capacity", "weekly_capacity_hours > 0")
 def silver_consultants():
     return (
-        dlt.read("bronze_consultants")
+        spark.read.table("bronze_consultants")
         .withColumn("weekly_cost_usd", F.col("cost_rate_usd_hr") * F.col("weekly_capacity_hours"))
         .withColumn(
             "tenure_years",
@@ -70,21 +70,21 @@ def silver_consultants():
     )
 
 
-@dlt.table(name="silver_projects", comment="Projects joined to client attributes.",
-           table_properties={"quality": "silver"})
+@dp.materialized_view(name="silver_projects", comment="Projects joined to client attributes.",
+                      table_properties={"quality": "silver"})
 def silver_projects():
-    projects = dlt.read("bronze_projects")
-    clients = dlt.read("bronze_clients")
+    projects = spark.read.table("bronze_projects")
+    clients = spark.read.table("bronze_clients")
     # Small dimension -> broadcast join (a best practice we cover in Notebook 1).
     return projects.join(F.broadcast(clients), on="client_id", how="left")
 
 
-@dlt.table(name="silver_opportunities", comment="Pipeline with probability-weighted demand hours.",
-           table_properties={"quality": "silver"})
-@dlt.expect("valid_probability", "probability_pct BETWEEN 0 AND 100")
+@dp.materialized_view(name="silver_opportunities", comment="Pipeline with probability-weighted demand hours.",
+                      table_properties={"quality": "silver"})
+@dp.expect("valid_probability", "probability_pct BETWEEN 0 AND 100")
 def silver_opportunities():
     return (
-        dlt.read("bronze_opportunities")
+        spark.read.table("bronze_opportunities")
         .withColumn(
             "weighted_forecast_hours",
             F.col("forecast_hours") * F.col("probability_pct") / 100.0,

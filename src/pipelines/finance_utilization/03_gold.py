@@ -7,7 +7,7 @@
 # MAGIC the numbers always reflect the latest timesheets that have streamed in.
 
 # COMMAND ----------
-import dlt
+from pyspark import pipelines as dp
 from pyspark.sql import functions as F
 
 
@@ -18,14 +18,14 @@ from pyspark.sql import functions as F
 # MAGIC level / practice / region so it can be sliced any way the finance team wants.
 
 # COMMAND ----------
-@dlt.table(
+@dp.materialized_view(
     name="gold_weekly_utilization",
     comment="Per-consultant weekly utilization vs. target.",
     table_properties={"quality": "gold"},
 )
 def gold_weekly_utilization():
-    entries = dlt.read("silver_time_entries")
-    consultants = dlt.read("silver_consultants")
+    entries = spark.read.table("silver_time_entries")
+    consultants = spark.read.table("silver_consultants")
 
     weekly = (
         entries.groupBy("consultant_id", "week_start_date")
@@ -65,17 +65,17 @@ def gold_weekly_utilization():
 # MAGIC budget burn per project. Each timesheet row is costed at the consultant's rate.
 
 # COMMAND ----------
-@dlt.table(
+@dp.materialized_view(
     name="gold_project_financials",
     comment="Revenue, cost, margin, and budget burn per project.",
     table_properties={"quality": "gold"},
 )
 def gold_project_financials():
-    entries = dlt.read("silver_time_entries").filter(F.col("project_id").isNotNull())
-    consultants = dlt.read("silver_consultants").select(
+    entries = spark.read.table("silver_time_entries").filter(F.col("project_id").isNotNull())
+    consultants = spark.read.table("silver_consultants").select(
         "consultant_id", "bill_rate_usd_hr", "cost_rate_usd_hr"
     )
-    projects = dlt.read("silver_projects")
+    projects = spark.read.table("silver_projects")
 
     costed = (
         entries.join(F.broadcast(consultants), on="consultant_id", how="left")
@@ -124,14 +124,14 @@ def gold_project_financials():
 # MAGIC **billable capacity** per practice. Positive gap = need to hire / redeploy.
 
 # COMMAND ----------
-@dlt.table(
+@dp.materialized_view(
     name="gold_practice_demand_vs_capacity",
     comment="Probability-weighted pipeline demand vs. weekly billable capacity, by practice.",
     table_properties={"quality": "gold"},
 )
 def gold_practice_demand_vs_capacity():
-    consultants = dlt.read("silver_consultants")
-    opportunities = dlt.read("silver_opportunities").filter(
+    consultants = spark.read.table("silver_consultants")
+    opportunities = spark.read.table("silver_opportunities").filter(
         ~F.col("stage").isin("Closed Won", "Closed Lost")
     )
 
