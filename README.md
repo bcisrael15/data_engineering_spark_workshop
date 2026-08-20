@@ -31,6 +31,7 @@ not `foo`/`bar` toys.
 | `01_pyspark_foundations` | Read data, transform it (select/filter/join/aggregate), and reason about lazy evaluation, shuffles, and broadcast joins — plus performance/readability/maintainability best practices. |
 | `02_lakeflow_sdp_overview` | Understand declarative pipelines: streaming tables vs. materialized views (batch vs. streaming), medallion bronze/silver/gold, and enforcing data quality with expectations. |
 | `03_cicd_with_dabs` | Package a pipeline as a bundle and deploy it across environments from git — the basics of CI/CD for data pipelines. |
+| `04_lakeflow_designer` | *(bonus)* Rebuild the same pipeline with no code, by describing it to Lakeflow Designer's AI assistant — see how natural-language authoring compiles to the same declarative pipeline. |
 
 ---
 
@@ -82,6 +83,8 @@ widgets at the top of each to match what you deployed.
    builds. (Run the pipeline first — `setup_workshop_data` does that for you.)
 3. **`notebooks/03_cicd_with_dabs.py`** — how the bundle in this repo ships the
    pipeline across environments.
+4. **`notebooks/04_lakeflow_designer.py`** *(bonus)* — rebuild the same pipeline with
+   no code by describing it to Lakeflow Designer's AI assistant.
 
 Verify things worked: the queries in Notebook 2 §5 should return rows from
 `gold_weekly_utilization`, `gold_project_financials`, and
@@ -109,7 +112,8 @@ Verify things worked: the queries in Notebook 2 §5 should return rows from
 │   ├── 00_setup_load_data.py               # lands committed CSVs into a Volume
 │   ├── 01_pyspark_foundations.py           # Part 1 (hands-on)
 │   ├── 02_lakeflow_sdp_overview.py         # Part 2 (guided tour + queries)
-│   └── 03_cicd_with_dabs.py                # Part 3 (walkthrough)
+│   ├── 03_cicd_with_dabs.py                # Part 3 (walkthrough)
+│   └── 04_lakeflow_designer.py             # Part 4, bonus (no-code / NL authoring)
 └── data/                                   # committed synthetic CSVs (see data/README.md)
 ```
 
