@@ -143,25 +143,29 @@ spark.sql(f"USE `{dbutils.widgets.get('catalog')}`.`{dbutils.widgets.get('schema
 
 # COMMAND ----------
 # MAGIC %md
-# MAGIC ## 6 · Live demo: incremental ingestion + expectations firing
-# MAGIC Because `bronze_time_entries` uses Auto Loader, you can show streaming ingest
-# MAGIC live *without* reprocessing everything:
-# MAGIC 1. Land **one** new file into the Volume — e.g. the intentionally-bad
-# MAGIC    `time_entries_2025-07-07_dirty.csv` (17 rows crafted to violate the silver
-# MAGIC    expectations). From a terminal:
-# MAGIC    ```bash
-# MAGIC    databricks fs cp data/landing/time_entries/time_entries_2025-07-07_dirty.csv \
-# MAGIC      dbfs:/Volumes/<catalog>/<schema>/landing/time_entries/ -p <profile>
-# MAGIC    ```
-# MAGIC 2. Re-run the pipeline — only the **new file** is ingested.
-# MAGIC 3. Open the pipeline's **Data Quality** tab: `valid_hours`, `has_consultant`,
-# MAGIC    and `valid_week` now show **dropped** rows, and `billable_has_project` shows
-# MAGIC    **warnings** (kept). This is the "aha" — quality rules enforced every run.
+# MAGIC ## 6 · The expectations already fired — here's how to see it
+# MAGIC The dataset **includes an intentionally-bad file**,
+# MAGIC `time_entries_2025-07-07_dirty.csv` (17 rows crafted to violate the silver
+# MAGIC expectations). It was ingested along with everything else, so the quality rules
+# MAGIC **already ran** on your first pipeline update — there's nothing extra to do.
 # MAGIC
-# MAGIC The queries below let you *see* the effect without the UI.
+# MAGIC See it two ways:
+# MAGIC * **Pipeline UI ▸ Data Quality tab** on `silver_time_entries` — `valid_hours`,
+# MAGIC   `has_consultant`, `valid_week` show **dropped** rows; `billable_has_project`
+# MAGIC   shows **warnings** (kept). This is the "aha": quality rules enforced every run.
+# MAGIC * **The queries below** — the same story without leaving the notebook.
+# MAGIC
+# MAGIC > 🎬 **Optional live version:** to *watch* it happen, hold the dirty file back
+# MAGIC > during setup (load only the 26 clean weeks), run the pipeline, then land the
+# MAGIC > dirty file and re-run — Auto Loader ingests just that file and the Data Quality
+# MAGIC > tab lights up live:
+# MAGIC > ```bash
+# MAGIC > databricks fs cp data/landing/time_entries/time_entries_2025-07-07_dirty.csv \
+# MAGIC >   dbfs:/Volumes/<catalog>/<schema>/landing/time_entries/ -p <profile>
+# MAGIC > ```
 
 # COMMAND ----------
-# MAGIC %md ### Weeks ingested (ticks up as new files land)
+# MAGIC %md ### Weeks ingested (27 — the 26 clean weeks + the dirty week)
 # MAGIC %sql
 # MAGIC SELECT count(DISTINCT week_start_date) AS weeks_ingested,
 # MAGIC        min(week_start_date) AS first_week,
